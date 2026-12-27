@@ -22,16 +22,19 @@
 .moon{width:clamp(40px,6cqw,80px);margin-top:2.4vh;fill:none;stroke:#fff;stroke-width:1.1;stroke-linejoin:round;stroke-linecap:round;overflow:visible;clip-path:inset(0 0 101% 0)}
 /* the night part */
 .ch#photo{height:auto}
-/* a wall with windows: the frames go by with the page, what is outside goes by more slowly, by the same share in each */
+/* a wall with windows: the frames go by with the page, what is outside goes by more slowly, by the same share in each.
+   --a and --b are where the page is when a window comes in and has gone, measured in work.js from the smallest screen height:
+   a view() timeline would follow the browser's bar as it folds, and the pictures would jump when the scrolling turns round */
 .views{--lag:.28;display:grid;grid-template-columns:repeat(12,1fr);gap:11svh 2.6vw;padding:12svh var(--side) 15svh 0}
-.view{display:block;position:relative;overflow:hidden;height:calc(var(--n)*1svh);background:#1b1b1a;view-timeline:--w block;--go:calc(var(--lag)*(100svh + var(--n)*1svh))}
-.view img{position:absolute;left:0;top:0;width:100%;height:calc(100% + var(--go));object-fit:cover;will-change:transform;transform:translateY(calc(var(--go)*-.5));animation:outside linear both;animation-timeline:--w}
+.view{display:block;position:relative;overflow:hidden;height:calc(var(--n)*1svh);background:#1b1b1a;--go:calc(var(--lag)*(100svh + var(--n)*1svh))}
+.view img{position:absolute;left:0;top:0;width:100%;height:calc(100% + var(--go));object-fit:cover;will-change:transform;transform:translateY(calc(var(--go)*-.5));animation:outside linear both;animation-timeline:scroll(root);animation-range:var(--a,0px) var(--b,1px)}
 @keyframes outside{from{transform:translateY(calc(var(--go)*-1))}to{transform:none}}
 .view:nth-child(1){--n:76;grid-column:1/13}.view:nth-child(2){--n:72;grid-column:1/6}.view:nth-child(3){--n:46;grid-column:6/13;align-self:end}.view:nth-child(4){--n:62;grid-column:3/13}.view:nth-child(5){--n:46;grid-column:1/8}.view:nth-child(6){--n:72;grid-column:8/13}
 #ghosts .views{position:absolute;margin:0}
 body .about{padding:18svh var(--side) 14svh 4vw;min-height:100svh;color:#ededed;display:flex;flex-direction:column;justify-content:center}body .about h2{font-size:clamp(34px,4.7vw,84px)}body .about .links{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:20px}.links a{display:flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px}
 #case{position:relative;z-index:2;background:var(--paper)}#light{background:#0f0f0f}
-@media(max-width:899px){#home{--l:0px}.left{bottom:auto;width:auto;right:0;padding:max(8px,env(safe-area-inset-top)) var(--side) 0;flex-direction:row;justify-content:space-between;align-items:center;height:60px}.left .name{align-self:center;display:flex;align-items:center}.left h1,.now p,.dot{display:none}.left nav{position:fixed;left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom));padding:0 var(--side) env(safe-area-inset-bottom);display:flex;justify-content:space-between;align-items:center}.left nav a{font-size:15px;padding:12px 0;transform:none!important}#ghosts{--l:0px}.now{margin:0;min-height:0}.now .story{margin:0;border:0}.hero{display:flex;height:64svh;align-items:flex-end;padding:0 var(--side) 76px;font-size:clamp(46px,13vw,92px);line-height:1.12;letter-spacing:-.04em;font-weight:600}
+@media(max-width:899px){#home{--l:0px}/* each part is fixed by itself: a fixed row inside a fixed box falls behind Safari's bar while the page glides, and then jumps */
+.left{display:contents}.left :is(.name,.now,nav){position:fixed;z-index:6;mix-blend-mode:difference}.left :is(.name,.now){top:0;height:60px;padding-top:max(8px,env(safe-area-inset-top));display:flex;align-items:center}.left .name{left:var(--side)}.left .now{right:var(--side)}.left h1,.now p,.dot{display:none}.left nav{left:0;right:0;bottom:0;height:calc(56px + env(safe-area-inset-bottom));padding:0 var(--side) env(safe-area-inset-bottom);display:flex;justify-content:space-between;align-items:center}.left nav a{font-size:15px;padding:12px 0;transform:none!important}#ghosts{--l:0px}.now{margin:0;min-height:0}.now .story{margin:0;border:0}.hero{display:flex;height:64svh;align-items:flex-end;padding:0 var(--side) 76px;font-size:clamp(46px,13vw,92px);line-height:1.12;letter-spacing:-.04em;font-weight:600}
 .stage{top:60px;height:calc(100svh - 116px)}body .about{padding-left:var(--side)}.sheet{grid-template:repeat(3,1fr)/1fr 1fr}.clock b{font-size:31cqw}.edge span{bottom:30px}}
 @media(prefers-reduced-motion:reduce){.ch{height:100svh}.views{--lag:0}.view img{animation:none}}
 

@@ -106,7 +106,8 @@ const measure=()=>{if(home.hidden)return;wide=innerWidth>=900;const st=$('.stage
  g.pr=wide?Math.min(W*.23,H*.34):W*.33;prints.forEach(c=>c.style.setProperty('--pr',g.pr+'px'));g.to=wide?[[W*.165,H*.66,-7],[W*.835,H*.32,6],[W*.83,H*.74,-4]]:[[W*.2,H*.77,-8],[W*.8,H*.25,7],[W*.79,H*.8,5]];
  g.ww=pw;g.wx=(W-pw)/2;g.wy=(H-ph)/2;const base=scrollY,off=parseFloat(getComputedStyle(st).top)||0;g.off=off;
  for(const c of chapters){if(c.el.classList.contains('ch')&&!calm)c.el.style.setProperty('--h',`${c.h*100}svh`)}
- for(const c of chapters){const r=c.el.getBoundingClientRect();c.top=r.top+base-(c.el.classList.contains('ch')?off:0);c.len=Math.max(1,r.height-H);c.end=c.top+r.height}};
+ for(const c of chapters){const r=c.el.getBoundingClientRect();c.top=r.top+base-(c.el.classList.contains('ch')?off:0);c.len=Math.max(1,r.height-H);c.end=c.top+r.height}
+ for(const v of all('#world .view')){const r=v.getBoundingClientRect(),b=r.bottom+base;v.style.setProperty('--b',b.toFixed(1)+'px');v.style.setProperty('--a',(b-r.height*(1+100/getComputedStyle(v).getPropertyValue('--n'))).toFixed(1)+'px')}};
 const current=()=>{const y=scrollY+innerHeight*.5;let n=chapters[0];for(const c of chapters)if(y>=c.top)n=c;return n.id};
 let raf=0,last=0,shown='';const REST={k:.97,l:.8,d:.5,photo:1,about:0};
 const label=()=>{const id=way?way.id:scrollY+innerHeight*.5<chapters[0].top?'':current();if(id===shown&&label.done)return;label.done=true;shown=id;const k=chapters.findIndex(c=>c.id===id);all('nav a',left).forEach((a,i)=>{a.setAttribute('aria-current',i===k);if(i===k){const m=$('.dot',left);m.style.transform=`translateY(${a.offsetTop+a.offsetHeight/2-3.5}px)`}});const w=pages.find(w=>w.id===id);now.classList.toggle('off',!w);if(w){$('p',now).textContent=w.lead;const s=$('.story',now);s.href='#'+w.slug;s.textContent=w===PAGE?`看全部 ${PHOTOS.length} 張`:wide?'看完整故事':w.name+'，看故事'}};
